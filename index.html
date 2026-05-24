@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>小渔大海 · 连锁品牌升级方案（微信外发版）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;color:#1E293B;background:#FFF8F0;line-height:1.8}
+
+/* HERO */
+.hero{
+  min-height:80vh;
+  background:linear-gradient(135deg,#0A1628 0%,#0B2B3C 35%,#1A4A4A 70%,#2A6B6B 100%);
+  display:flex;align-items:center;justify-content:center;padding:3rem 1.5rem;
+  text-align:center;
+}
+.hero-badge{
+  display:inline-block;background:rgba(233,196,74,0.2);border:1px solid #E9C46A;
+  color:#E9C46A;padding:0.3rem 1.2rem;border-radius:50px;font-size:0.78rem;
+  letter-spacing:2px;margin-bottom:1.2rem;
+}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);color:#fff;font-weight:800;line-height:1.2}
+.hero h1 span{color:#E9C46A}
+.hero-sub{font-size:clamp(0.95rem,2vw,1.2rem);color:rgba(255,255,255,0.6);margin-top:0.6rem;letter-spacing:3px}
+.hero-stats{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:1.8rem;font-weight:800;color:#E9C46A}
+.hero-stat-label{font-size:0.72rem;color:rgba(255,255,255,0.5);margin-top:0.15rem}
+
+/* SECTIONS */
+.section{padding:2.5rem 1.2rem;max-width:800px;margin:0 auto}
+.section-title{
+  font-size:1.3rem;font-weight:700;color:#0B2B3C;
+  padding-bottom:0.4rem;border-bottom:3px solid #E76F51;margin-bottom:0.6rem;
+}
+.section-sub{font-size:0.82rem;color:#64748B;margin-bottom:1.5rem}
+
+/* STORE CARDS */
+.store-grid{display:flex;flex-direction:column;gap:0.8rem}
+.store-card{
+  background:#fff;border-radius:12px;padding:1.2rem;
+  border:1px solid rgba(0,0,0,0.06);position:relative;
+}
+.store-card .tag{
+  position:absolute;top:10px;right:10px;
+  background:linear-gradient(135deg,#2A9D8F,#0B2B3C);color:#fff;
+  padding:0.1rem 0.5rem;border-radius:10px;font-size:0.65rem;
+}
+.store-card.new .tag{background:linear-gradient(135deg,#E9C46A,#F0A500);color:#0B2B3C}
+.store-name{font-weight:700;color:#0B2B3C;font-size:1rem}
+.store-name small{font-weight:400;font-size:0.7rem;color:#999}
+.store-meta{display:flex;gap:0.4rem;flex-wrap:wrap;margin:0.4rem 0}
+.store-meta span{
+  background:rgba(42,157,143,0.08);color:#2A9D8F;padding:0.1rem 0.4rem;
+  border-radius:8px;font-size:0.68rem;
+}
+.store-card.new .store-meta span{background:rgba(233,196,74,0.15);color:#B8860B}
+.store-star{font-size:1.1rem;margin:0.2rem 0}
+.store-desc{font-size:0.78rem;color:#64748B;margin-top:0.3rem;line-height:1.6}
+
+/* FEATURE LIST */
+.feature-list{display:flex;flex-direction:column;gap:0.7rem}
+.feature-item{
+  background:#fff;border-radius:10px;padding:1rem 1.2rem;
+  border:1px solid rgba(0,0,0,0.05);
+}
+.feature-item h4{font-size:0.9rem;color:#0B2B3C;margin-bottom:0.2rem}
+.feature-item p{font-size:0.78rem;color:#64748B;line-height:1.6}
+
+/* STORE STRATEGIES */
+.strategy-card{
+  background:#fff;border-radius:12px;padding:1.2rem;margin-bottom:0.8rem;
+  border:1px solid rgba(0,0,0,0.05);border-left:4px solid #2A9D8F;
+}
+.strategy-card:nth-child(2){border-left-color:#E76F51}
+.strategy-card:nth-child(3){border-left-color:#E9C46A}
+.strategy-card:nth-child(4){border-left-color:#1A5A5A}
+.strategy-card:nth-child(5){border-left-color:#F0A500}
+.strategy-card h3{font-size:0.95rem;color:#0B2B3C;margin-bottom:0.3rem}
+.strategy-card p{font-size:0.78rem;color:#64748B;margin-bottom:0.4rem}
+.strategy-card ul{padding-left:1rem}
+.strategy-card li{font-size:0.76rem;color:#64748B;margin-bottom:0.2rem;line-height:1.6}
+
+/* DATA GRID */
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:1rem}
+.data-item{
+  background:#fff;border-radius:10px;padding:1rem;text-align:center;
+  border:1px solid rgba(0,0,0,0.05);
+}
+.data-num{font-size:1.5rem;font-weight:800;color:#0B2B3C}
+.data-label{font-size:0.68rem;color:#64748B;margin-top:0.1rem}
+
+/* BUDGET TABLE */
+.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:0.8rem}
+.budget-item{
+  background:rgba(42,157,143,0.04);border-radius:8px;padding:0.8rem;
+  border:1px solid rgba(42,157,143,0.1);
+}
+.budget-item.new-item{background:rgba(233,196,74,0.1);border-color:rgba(233,196,74,0.3)}
+.budget-title{font-size:0.78rem;font-weight:600;color:#0B2B3C}
+.budget-desc{font-size:0.7rem;color:#64748B}
+.budget-amount{font-weight:700;color:#E76F51;font-size:0.9rem;margin-top:0.2rem}
+.budget-total{
+  display:flex;justify-content:space-between;padding:0.8rem 0;margin-top:0.8rem;
+  border-top:2px dashed #E9C46A;font-size:0.95rem;
+}
+.budget-total span:first-child{font-weight:600;color:#0B2B3C}
+.budget-total span:last-child{font-weight:800;color:#E76F51;font-size:1.1rem}
+
+/* SUMMARY BLOCK */
+.summary-block{
+  background:#fff;border-radius:12px;padding:1.5rem;margin-top:1rem;
+  border:1px solid rgba(0,0,0,0.06);
+}
+.summary-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-bottom:1.2rem}
+.summary-col h4{font-size:0.9rem;color:#0B2B3C;margin-bottom:0.4rem}
+.summary-col ul{padding-left:1rem}
+.summary-col li{font-size:0.78rem;color:#64748B;margin-bottom:0.2rem;line-height:1.5}
+
+/* CONTACT */
+.contact-block{
+  background:linear-gradient(135deg,#0B2B3C,#1A4A4A);
+  border-radius:12px;padding:1.5rem;text-align:center;margin-top:1.5rem;color:#fff;
+}
+.contact-block h3{font-size:1rem;margin-bottom:0.5rem;color:#E9C46A}
+.contact-block p{font-size:0.8rem;color:rgba(255,255,255,0.7);margin-bottom:0.3rem}
+.contact-block .name{font-size:1.1rem;font-weight:700;color:#fff}
+.contact-block .phone{color:#E9C46A;font-weight:600;font-size:1rem}
+
+footer{background:#0A1628;color:rgba(255,255,255,0.4);text-align:center;padding:1.5rem;font-size:0.72rem}
+
+/* NOTE */
+.note{font-size:0.72rem;color:#94A3B8;margin-top:0.5rem;text-align:center}
+
+@media (min-width:600px){
+  .summary-grid{grid-template-columns:1fr 1fr 1fr}
+  .budget-grid{grid-template-columns:1fr 1fr 1fr}
+  .data-grid{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-badge">🐟 天津海鲜火锅标杆品牌</div>
+    <h1>小渔大海<br><span>水产火锅</span></h1>
+    <div class="hero-sub">连锁品牌升级方案 · 5店全案</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">直营门店</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">4.65</div><div class="hero-stat-label">成熟店均分</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">¥131</div><div class="hero-stat-label">平均客单价</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">🆕</div><div class="hero-stat-label">天拖新店</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 品牌总览 -->
+<div class="section" id="stores">
+  <div class="section-title">🏪 品牌总览 · 5店分布</div>
+  <div class="section-sub">高端海鲜火锅连锁品牌，覆盖天津五大商圈</div>
+
+  <div class="store-grid">
+    <div class="store-card">
+      <div class="tag">梅江 · 高端社区</div>
+      <div class="store-name">梅江店 <small>大岛商业广场3楼</small></div>
+      <div class="store-star">★★★★☆ 4.6</div>
+      <div class="store-meta"><span>💰 ¥114/人</span><span>📍 梅江会展中心</span></div>
+      <div class="store-desc">梅江高端住宅区核心地段，家庭聚餐+朋友聚会为主。稳定老店。</div>
+    </div>
+    <div class="store-card">
+      <div class="tag">凌奥 · 商务宴请</div>
+      <div class="store-name">凌奥店 <small>凌奥创意产业园</small></div>
+      <div class="store-star">★★★★☆ 4.6</div>
+      <div class="store-meta"><span>💰 ¥145/人</span><span>📍 凌宾路2号</span><span>📞 022-58620636</span></div>
+      <div class="store-desc">园区商务属性强，全品牌人均最高。海鲜新鲜、烧饼招牌爆品。</div>
+    </div>
+    <div class="store-card">
+      <div class="tag">华苑 · 年轻复合</div>
+      <div class="store-name">华苑智慧山店 <small>华苑产业园</small></div>
+      <div class="store-star">★★★★☆ 4.6</div>
+      <div class="store-meta"><span>💰 ¥120/人</span><span>📍 工华道1号</span><span>📞 022-87176111</span></div>
+      <div class="store-desc">华苑产业园核心，紧邻西青大学城。白领午餐+学生聚餐双客群。</div>
+    </div>
+    <div class="store-card">
+      <div class="tag">张家窝 · 旗舰标杆</div>
+      <div class="store-name">张家窝店 <small>瑞欣商业广场</small></div>
+      <div class="store-star">★★★★★ 4.8 🏆</div>
+      <div class="store-meta"><span>💰 ¥145/人</span><span>📍 辛老公路</span><span>📞 022-23979777</span></div>
+      <div class="store-desc">全品牌评分最高！火锅环境榜第2名。烧饼爆品，必吃榜潜力股！</div>
+    </div>
+    <div class="store-card new">
+      <div class="tag">🎯 天拖 · 新店开业</div>
+      <div class="store-name">天拖店 🆕 <small>保阳道与华坪路交叉口</small></div>
+      <div class="store-star">暂无星级 · 零起步</div>
+      <div class="store-meta"><span>📍 南开区天拖</span><span>🔥 成熟商圈</span></div>
+      <div class="store-desc">天拖板块，周边天拖小区+融创中心等成熟居住区密集。新店正是打基础的最佳窗口期！</div>
+    </div>
+  </div>
+</div>
+
+<!-- 收银连锁方案 -->
+<div class="section" id="pos">
+  <div class="section-title">🧾 美团智能收银 · 连锁版本</div>
+  <div class="section-sub">一套后台管5店，会员/储值/数据全打通</div>
+
+  <div class="feature-list">
+    <div class="feature-item">
+      <h4>🏢 总部后台 · 一屏统管</h4>
+      <p>老板/总部登录一个后台，即可查看5家店实时数据：当日营收、翻台率、热门菜品、库存预警、差评监控。手机上就能看全品牌经营日报。</p>
+    </div>
+    <div class="feature-item">
+      <h4>💳 会员一卡通用</h4>
+      <p>顾客在任何一家店办会员/储值，全品牌通用。梅江办卡→天拖消费→张家窝核销。储值资金锁定在全品牌内流通，月储值锁资预计¥15万+。</p>
+    </div>
+    <div class="feature-item">
+      <h4>📊 新店数据对比</h4>
+      <p>天拖新店装上系统，从开业第一天就有完整数据沉淀。客单价、翻台率、菜品排行、复购率直接与4家老店对比，快速找到优化方向。</p>
+    </div>
+    <div class="feature-item">
+      <h4>🔄 供应链协同</h4>
+      <p>海鲜采购统一管理，系统根据各店销量自动计算采购建议。天拖新店参考老店数据配货，不断货不浪费。</p>
+    </div>
+    <div class="feature-item">
+      <h4>🎫 团购统一管理</h4>
+      <p>5店团购券灵活配置：老4店通用券+天拖专属开业券。收银自动核销、月底一键对账。</p>
+    </div>
+    <div class="feature-item">
+      <h4>👥 员工管理</h4>
+      <p>各店收银员独立账号、权限分级。总部可查看各店员工排班、收银流水、核销记录。权限精细到"谁可以退款、谁可以发券"，防止财务漏洞。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 统一运营体系 -->
+<div class="section" id="unify">
+  <div class="section-title">🎯 品牌统一运营体系</div>
+  <div class="section-sub">5店统一品牌形象、统一会员体系、统一定价策略</div>
+
+  <div class="feature-list">
+    <div class="feature-item">
+      <h4>1️⃣ 统一会员体系 · 三级会员全品牌通用</h4>
+      <p>🌱 普通会员（扫码开卡送¥5券）→ 🐟 银牌会员（消费5次享会员日8折）→ 🦞 钻石会员（累计¥3,000享VIP待遇）。天拖新店开卡有额外专属福利。</p>
+    </div>
+    <div class="feature-item">
+      <h4>2️⃣ 统一储值 · 跨店消费无压力</h4>
+      <p>充1,000送200 / 充500送80 / 充3,000送800。天拖新店开业首月储值额外多送5%，加速新店回本。预计首月储值锁资¥18万+。</p>
+    </div>
+    <div class="feature-item">
+      <h4>3️⃣ 统一品牌视觉 · 5店同一调性</h4>
+      <p>5家店美团/点评页面统一VI风格：深海蓝+珊瑚橙品牌色、统一菜品拍摄风格。天拖新店从上线第一秒就继承品牌调性。</p>
+    </div>
+    <div class="feature-item">
+      <h4>4️⃣ 统一差评监控 · 30分钟响应机制</h4>
+      <p>收银系统监控5店差评实时预警。天拖新店前100条评价直接决定初始评分，必须每条都盯紧、每条都回复。</p>
+    </div>
+    <div class="feature-item">
+      <h4>5️⃣ 统一社群矩阵 · 老店带新店</h4>
+      <p>4家老店群里同步推送"天拖新店开业福利"，老客引流到新店。3个月目标：总群1,200人+各店分群300人。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 各店策略 -->
+<div class="section" id="storeplan">
+  <div class="section-title">📍 各店差异化运营策略</div>
+  <div class="section-sub">统一品牌下，每家店根据商圈特点做差异化打法</div>
+
+  <div class="strategy-card">
+    <h3>🏠 梅江店 · 稳评分为主 · 社区深耕</h3>
+    <p><b>定位：</b>社区家庭聚餐首选 | <b>人均¥114</b> | <b>策略：</b>稳评分4.6→4.7</p>
+    <ul>
+      <li>团购推¥88双人引流+¥258家庭套餐</li>
+      <li>夏季冰镇海鲜塔¥168+精酿啤酒套餐，弥补火锅淡季</li>
+      <li>梅江高端小区电梯广告+业主群渗透</li>
+      <li>海鲜麻辣香锅+海鲜粥外卖，月销目标200+单</li>
+    </ul>
+  </div>
+  <div class="strategy-card">
+    <h3>💼 凌奥店 · 商务宴请升级</h3>
+    <p><b>定位：</b>创意产业园商务宴请首选 | <b>人均¥145</b></p>
+    <ul>
+      <li>打造"商务海鲜火锅宴"认知，包间升级+专属商务套餐</li>
+      <li>¥498/4-6人商务宴（招牌海鲜+刺身拼盘+酒水）</li>
+      <li>与凌奥创意产业园企业签"企业用餐协议"</li>
+      <li>5号线凌宾路站口引导+抖音种草</li>
+    </ul>
+  </div>
+  <div class="strategy-card">
+    <h3>🎓 华苑智慧山店 · 年轻化+大学城渗透</h3>
+    <p><b>定位：</b>产业园白领午餐+大学生聚餐 | <b>人均¥120</b></p>
+    <ul>
+      <li>工作日午市¥68单人海鲜小火锅（限时1小时，拉升翻台率）</li>
+      <li>西青大学城学生群推广，学生证8.8折</li>
+      <li>学生探店达人置换（免费吃一顿换一条视频）</li>
+    </ul>
+  </div>
+  <div class="strategy-card">
+    <h3>🌟 张家窝店 · 必吃榜冲刺 · 旗舰店打造</h3>
+    <p><b>定位：</b>全品牌旗舰店 | <b>人均¥145 · 评分4.8</b></p>
+    <ul>
+      <li>以4.8高分为基础，冲刺天津大众点评必吃榜</li>
+      <li>评价质量+收藏量+回头率+团购核销率全面提升</li>
+      <li>天津南站出站即到，推"到天津第一顿海鲜"概念</li>
+      <li>4.8分是说服老板上收银系统+开新店的"王牌案例"</li>
+    </ul>
+  </div>
+  <div class="strategy-card">
+    <h3>🎯 天拖店 · 新店开业 · 零起步打基础</h3>
+    <p><b>定位：</b>南开区天拖新店 | <b>目标：30天冲4.5</b></p>
+    <ul>
+      <li>新店开业营销全流程——开业前造势→开业冲量→评分巩固</li>
+      <li>¥68双人海鲜小火锅（原价¥156）限量800份，首周冲到150单</li>
+      <li>到店收藏打卡送手工虾滑一份（合规），首月目标差评≤2条</li>
+      <li>其他4家老店同步推广天拖新店，老客到新店首单8折</li>
+      <li>天拖区域小区地推+物业合作，周边3公里覆盖到位</li>
+      <li>开业必须配上美团收银！新店第一天就用，数据从零完整沉淀</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 预算 & KPI -->
+<div class="section" id="budget">
+  <div class="section-title">💰 品牌总预算 & KPI目标</div>
+  <div class="section-sub">5店连锁投入 · 90天全面升级</div>
+
+  <div class="data-grid">
+    <div class="data-item"><div class="data-num">4.65+</div><div class="data-label">成熟店均分目标</div></div>
+    <div class="data-item"><div class="data-num">¥18万+</div><div class="data-label">月储值锁资</div></div>
+    <div class="data-item"><div class="data-num">2,500+</div><div class="data-label">总社群规模</div></div>
+    <div class="data-item"><div class="data-num">8-15%</div><div class="data-label">采购成本降幅</div></div>
+    <div class="data-item"><div class="data-num">30天</div><div class="data-label">天拖冲4.5</div></div>
+    <div class="data-item"><div class="data-num">5店</div><div class="data-label">统一收银管理</div></div>
+  </div>
+
+  <div style="background:#fff;border-radius:12px;padding:1.5rem;margin-top:1.2rem;border:1px solid rgba(0,0,0,0.06)">
+    <h4 style="color:#0B2B3C;margin-bottom:0.8rem;font-size:0.95rem">📋 首月预算明细</h4>
+    <div class="budget-grid">
+      <div class="budget-item">
+        <div class="budget-title">🅰️ 梅江店</div>
+        <div class="budget-desc">抖音探店+社群+地推</div>
+        <div class="budget-amount">¥3,000-5,000</div>
+      </div>
+      <div class="budget-item">
+        <div class="budget-title">🅱️ 凌奥店</div>
+        <div class="budget-desc">包间升级+企业协议</div>
+        <div class="budget-amount">¥4,000-6,000</div>
+      </div>
+      <div class="budget-item">
+        <div class="budget-title">🅲 华苑店</div>
+        <div class="budget-desc">学生推广+达人置换</div>
+        <div class="budget-amount">¥2,500-4,000</div>
+      </div>
+      <div class="budget-item">
+        <div class="budget-title">🅳 张家窝店</div>
+        <div class="budget-desc">必吃榜冲刺+南站引流</div>
+        <div class="budget-amount">¥3,000-4,500</div>
+      </div>
+      <div class="budget-item new-item">
+        <div class="budget-title">🅴 天拖店 🎯</div>
+        <div class="budget-desc">开业造势+团购+地推</div>
+        <div class="budget-amount">¥4,000-6,000</div>
+      </div>
+    </div>
+    <div class="budget-total">
+      <span>📌 5店首月总预算</span>
+      <span>约¥16,500-25,500</span>
+    </div>
+    <div style="font-size:0.7rem;color:#94A3B8;margin-top:0.4rem">*不含美团智能收银系统费用（首年免费）</div>
+  </div>
+</div>
+
+<!-- 总结 -->
+<div class="section" id="summary">
+  <div class="section-title">📝 执行总纲</div>
+  <div class="section-sub">小渔大海 · 连锁品牌升级行动纲领</div>
+
+  <div class="summary-block">
+    <div class="summary-grid">
+      <div class="summary-col">
+        <h4>🎯 三大目标</h4>
+        <ul>
+          <li>4家老店均分4.65→4.7+</li>
+          <li>张家窝店冲刺必吃榜</li>
+          <li>天拖新店30天冲4.5</li>
+        </ul>
+      </div>
+      <div class="summary-col">
+        <h4>💡 三大引擎</h4>
+        <ul>
+          <li>美团收银连锁版·一后台统管5店</li>
+          <li>会员储值互通·全品牌锁客</li>
+          <li>老店带新店·品牌力叠加</li>
+        </ul>
+      </div>
+      <div class="summary-col">
+        <h4>💰 三大回报</h4>
+        <ul>
+          <li>人力节省8-15人×¥5,000/月</li>
+          <li>采购成本降低8-15%</li>
+          <li>储值锁资¥18万+/月现金流</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 联系方式 -->
+  <div class="contact-block">
+    <h3>📱 联系我 · 获取完整方案</h3>
+    <div class="name">娄苏 · 业务开发-地面产品销售</div>
+    <p>美团智能收银 · 助力餐饮连锁数字化升级</p>
+    <div class="phone" style="margin-top:0.5rem">欢迎随时联系，为您定制专属方案</div>
+  </div>
+</div>
+
+<footer>
+  <p>本方案由 娄苏 · 美团业务开发-地面产品销售 出品</p>
+  <p>小渔大海水产火锅 · 5店连锁升级全案 · 2026</p>
+</footer>
+
+</body>
+</html>
